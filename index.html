@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Management Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>👥 User Management Dashboard</h1>
+    <div class="actions">
+      <button id="createBtn">➕ Create New User</button>
+      <button id="sortName">Sort by Name</button>
+      <button id="sortId">Sort by ID</button>
+      <select id="companyFilter">
+        <option value="">All Companies</option>
+      </select>
+      <input type="text" id="search" placeholder="Search by name or email..." />
+      <button id="darkMode">🌙 Toggle Dark Mode</button>
+    </div>
+  </header>
+
+  <main>
+    <table id="userTable">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Username</th>
+          <th>Email</th>
+          <th>Company</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <div id="pagination"></div>
+  </main>
+
+  <!-- Create User Modal -->
+  <div id="createModal" class="hidden">
+    <div class="modal">
+      <h2>Create New User</h2>
+      <input type="text" id="newName" placeholder="Name" />
+      <input type="text" id="newEmail" placeholder="Email" />
+      <input type="text" id="newUsername" placeholder="Username" />
+      <input type="text" id="newCompany" placeholder="Company" />
+      <div class="modal-buttons">
+        <button id="saveUser" class="primary-btn">Save</button>
+        <button id="cancelModal" class="secondary-btn">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit User Modal -->
+  <div id="editModal" class="hidden">
+    <div class="modal">
+      <h2>Edit User</h2>
+      <input type="text" id="editName" placeholder="Name" />
+      <input type="text" id="editEmail" placeholder="Email" />
+      <input type="text" id="editUsername" placeholder="Username" />
+      <input type="text" id="editCompany" placeholder="Company" />
+      <div class="modal-buttons">
+        <button id="updateUser" class="primary-btn">Update</button>
+        <button id="cancelEdit" class="secondary-btn">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div id="toastContainer"></div>
+
+  <!-- Global Loading Spinner -->
+  <div id="loader" class="hidden">
+    <div class="spinner"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
